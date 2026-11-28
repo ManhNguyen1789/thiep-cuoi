@@ -1,0 +1,12 @@
+# Ignore old Chung Doi template files (not needed for deploy)
+Thiep_Chungdoi_files/
+Chỉnh sửa thiệp _ Chung Đôi.html
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
