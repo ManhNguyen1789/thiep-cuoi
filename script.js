@@ -1,3 +1,82 @@
+// Guest personalization via URL parameter ?guest=TenKhach
+(function applyGuestName() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get('guest');
+    if (!guest || !guest.trim()) return;
+    const name = guest.trim();
+    
+    // Update welcome section
+    const welcomeH2 = document.querySelector('.welcome h2');
+    if (welcomeH2) welcomeH2.textContent = `Kính mời ${name}`;
+    
+    const welcomeP = document.querySelector('.welcome > p:not(.eyebrow)');
+    if (welcomeP) welcomeP.textContent = `Gia đình chúng tôi trân trọng kính mời ${name} đến dự lễ thành hôn của hai con.`;
+    
+    // Update page title
+    document.title = `Thiệp cưới - Kính mời ${name}`;
+  } catch(e) {}
+})();
+
+// Guest personalization via URL parameters: ?guest=TenKhach hoặc ?k=TenKhach hoặc ?to=TenKhach
+(function initGuestPersonalization() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get('guest') || params.get('k') || params.get('to') || params.get('name') || '';
+    const cleanGuest = guest.trim();
+    if (!cleanGuest) return;
+
+    // Update document title
+    document.title = `Thiệp cưới Nguyễn Mạnh & Dương Hoa - Kính gửi ${cleanGuest}`;
+
+    // Update Cover
+    const coverContainer = document.querySelector('#cover-guest-container');
+    if (coverContainer) {
+      coverContainer.innerHTML = `<div class="guest-tag">Kính gửi: <strong>${escapeHtml(cleanGuest)}</strong></div>`;
+    }
+
+    // Update Welcome section
+    const welcomeTitle = document.querySelector('#welcome-title');
+    if (welcomeTitle) {
+      welcomeTitle.textContent = `Trân trọng kính mời`;
+    }
+
+    const welcomeGuestContainer = document.querySelector('#welcome-guest-container');
+    if (welcomeGuestContainer) {
+      welcomeGuestContainer.innerHTML = `
+        <div class="guest-personal-card">
+          <span>Kính gửi</span>
+          ${escapeHtml(cleanGuest)}
+        </div>
+      `;
+    }
+
+    const welcomeDesc = document.querySelector('#welcome-desc');
+    if (welcomeDesc) {
+      welcomeDesc.innerHTML = `Gia đình chúng tôi trân trọng kính mời <strong>${escapeHtml(cleanGuest)}</strong> đến dự lễ thành hôn của hai con.`;
+    }
+
+    const welcomeHonor = document.querySelector('#welcome-honor');
+    if (welcomeHonor) {
+      welcomeHonor.innerHTML = `Sự hiện diện của <strong>${escapeHtml(cleanGuest)}</strong> là niềm vinh hạnh lớn của gia đình chúng tôi.`;
+    }
+
+    // Auto-fill RSVP guest name input
+    const rsvpNameInput = document.querySelector('#guest-name');
+    if (rsvpNameInput && !rsvpNameInput.value) {
+      rsvpNameInput.value = cleanGuest;
+    }
+  } catch (err) {
+    console.warn('Guest personalization init error:', err);
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+})();
+
 const weddingDate = new Date('2026-12-19T17:00:00+07:00');
 const photoCount = 24;
 let photoIndex = 0;
@@ -48,11 +127,11 @@ function stepPhoto(direction = 1) {
     photoIndex = (photoIndex + direction + photoCount) % photoCount;
     updatePhotoSources();
     galleryStage.classList.remove(animClass);
-    // Allow small cooldown before next transition
+    // Cooldown nhẹ nhàng
     window.setTimeout(() => {
       isSliding = false;
-    }, 40);
-  }, 480);
+    }, 30);
+  }, 420);
 }
 
 function startAutoSlide() {
@@ -260,7 +339,8 @@ function stopScroll(hide = true) {
 function animateScroll(time) {
   if (!autoScrolling) return;
   if (previousFrame) {
-    window.scrollBy(0, Math.min(50, time - previousFrame) * 0.045);
+    // Tốc độ trượt nhanh hơn chút, vẫn mượt mà êm ái
+    window.scrollBy(0, Math.min(50, time - previousFrame) * 0.075);
   }
   previousFrame = time;
   // Automatically stop and hide pill before footer so footer buttons are never occluded
@@ -433,3 +513,111 @@ if (giftToggle) {
     event.currentTarget.querySelector('span').textContent = open ? 'Chạm để mở' : 'Chạm để đóng';
   });
 }
+
+// Romantic Falling Petals Effect (Cánh hoa rơi lãng mạn)
+(function initPetalsEffect() {
+  const canvas = document.querySelector('#petals-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }, { passive: true });
+
+  const petalColors = [
+    { fill: 'rgba(255, 192, 203, 0.7)', stroke: 'rgba(255, 160, 180, 0.8)' },
+    { fill: 'rgba(255, 218, 224, 0.75)', stroke: 'rgba(255, 182, 193, 0.85)' },
+    { fill: 'rgba(255, 182, 193, 0.65)', stroke: 'rgba(240, 128, 128, 0.7)' },
+    { fill: 'rgba(248, 200, 210, 0.7)', stroke: 'rgba(230, 150, 165, 0.75)' },
+    { fill: 'rgba(243, 215, 150, 0.55)', stroke: 'rgba(217, 183, 109, 0.65)' } // vàng ánh kim nhẹ
+  ];
+
+  class Petal {
+    constructor() {
+      this.reset(true);
+    }
+
+    reset(initial = false) {
+      this.x = Math.random() * width;
+      this.y = initial ? Math.random() * height : -20;
+      this.size = 9 + Math.random() * 8; // Kích thước cánh hoa
+      this.speedY = 0.6 + Math.random() * 0.9; // Rơi chậm rãi nhẹ nhàng
+      this.speedX = (Math.random() - 0.5) * 0.8;
+      this.rotation = Math.random() * Math.PI * 2;
+      this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+      this.swing = Math.random() * Math.PI * 2;
+      this.swingSpeed = 0.015 + Math.random() * 0.02;
+      this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+      this.opacity = 0.55 + Math.random() * 0.35;
+    }
+
+    update() {
+      this.y += this.speedY;
+      this.swing += this.swingSpeed;
+      this.x += Math.sin(this.swing) * 0.75 + this.speedX;
+      this.rotation += this.rotationSpeed;
+
+      if (this.y > height + 25 || this.x < -30 || this.x > width + 30) {
+        this.reset(false);
+      }
+    }
+
+    draw(c) {
+      c.save();
+      c.translate(this.x, this.y);
+      c.rotate(this.rotation);
+      c.scale(Math.cos(this.swing * 0.5), 1); // Hiệu ứng xoay lật 3D nhẹ
+      c.globalAlpha = this.opacity;
+
+      c.fillStyle = this.color.fill;
+      c.strokeStyle = this.color.stroke;
+      c.lineWidth = 0.5;
+
+      // Vẽ hình dạng cánh hoa tròn bầu duyên dáng
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.bezierCurveTo(this.size * 0.5, -this.size * 0.6, this.size, -this.size * 0.2, this.size * 0.6, this.size * 0.8);
+      c.bezierCurveTo(this.size * 0.2, this.size * 1.1, -this.size * 0.2, this.size * 1.1, -this.size * 0.6, this.size * 0.8);
+      c.bezierCurveTo(-this.size, -this.size * 0.2, -this.size * 0.5, -this.size * 0.6, 0, 0);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.restore();
+    }
+  }
+
+  // Số lượng cánh hoa vừa phải để trang nhã và không che chữ
+  const petalCount = window.innerWidth < 600 ? 18 : 28;
+  const petals = Array.from({ length: petalCount }, () => new Petal());
+
+  let animId = null;
+  let isPageVisible = true;
+
+  function render() {
+    if (!isPageVisible) return;
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < petals.length; i++) {
+      petals[i].update();
+      petals[i].draw(ctx);
+    }
+    animId = requestAnimationFrame(render);
+  }
+
+  // Tiết kiệm CPU/pin khi tab không hiển thị
+  document.addEventListener('visibilitychange', () => {
+    isPageVisible = !document.hidden;
+    if (isPageVisible) {
+      if (!animId) animId = requestAnimationFrame(render);
+    } else {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+  });
+
+  animId = requestAnimationFrame(render);
+})();

@@ -1,15 +1,25 @@
 # Thiệp cưới Nguyễn Mạnh & Dương Hoa
 
-Thiệp dọc ưu tiên điện thoại, dựng theo nội dung và ảnh trong bản đã lưu từ Chung Đôi. Dùng thiết kế đỏ son/vàng, ảnh cưới, hoạ tiết rồng phượng, album 24 ảnh, lịch, lịch trình và mã QR gốc.
+Trang thiệp cưới trực tuyến sang trọng, lãng mạn, tối ưu hiển thị hoàn hảo trên cả điện thoại di động và máy tính.
 
-## Tính năng
+- **🌐 Link thiệp cưới chính thức:** https://manhnguyen1789.github.io/thiep-cuoi/
+- **💍 Công cụ tạo link mời cá nhân hóa:** https://manhnguyen1789.github.io/thiep-cuoi/tao-link.html
 
-- Nút **Mở thiệp** bắt đầu cuộn chậm từ đầu đến cuối; người xem có thể tạm dừng, tiếp tục hoặc dừng.
-- Nút nhạc bật/tắt một giai điệu nền tổng hợp nguyên bản bằng Web Audio (không phải bản thu “Em Đồng Ý”). Trình duyệt cần thao tác chạm/click để cho phép phát âm thanh.
-- Album có nút chuyển ảnh và chạm ảnh để phóng to.
-- Lịch, đếm ngược và chỉ đường Google Maps đã điền ngày/địa chỉ trong bản đã lưu.
-- RSVP tạo tin nhắn để khách sao chép và gửi cho gia đình. Sổ lưu bút lưu trên chính thiết bị đang mở, chưa đồng bộ giữa khách và chủ thiệp.
-- Hộp quà hiển thị QR và thông tin tài khoản từ bản đã lưu.
+## Tính năng nổi bật
+
+1. **Cá nhân hóa tên khách mời linh hoạt qua URL:**
+   - Hỗ trợ tham số `?guest=Tên_Khách_Mời`.
+   - Ví dụ: `https://manhnguyen1789.github.io/thiep-cuoi/?guest=Anh%20Nam`
+   - Tên khách xuất hiện trang trọng trên trang bìa, thư mời và tự động điền sẵn vào form xác nhận tham dự.
+   - Có trang công cụ `tao-link.html` tạo link hàng loạt chỉ với 1 cú click.
+
+2. **Hiệu ứng & Trải nghiệm:**
+   - Hiệu ứng cánh hoa rơi lãng mạn bay lượn nhẹ nhàng.
+   - Nút **Mở thiệp** cuộn trang tự động mượt mà, tốc độ vừa phải.
+   - Nhạc nền: Bài hát "I Do" (Em Đồng Ý) - Đức Phúc & 911, tự động phát mượt mà khi mở thiệp và lặp vô hạn.
+   - Album 24 ảnh cưới trượt nhẹ nhàng, có chế độ phóng to xem ảnh sắc nét.
+   - Lịch đếm ngược, thêm vào Google Calendar, chỉ đường Google Maps đến tư gia & tiệc cưới.
+   - Hộp mừng cưới quét mã QR tiện lợi.
 
 ## Chạy và chia sẻ
 

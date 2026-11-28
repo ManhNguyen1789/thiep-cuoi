@@ -238,6 +238,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--gold);
   font-size: 10px;
   letter-spacing: .12em;
+  margin: 10px 0 16px;
 }
 
 .cover-date b {
@@ -248,9 +249,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: auto;
-  padding: 12px 24px;
-  min-height: 44px;
+  margin-top: clamp(18px, 4vh, 32px);
+  margin-bottom: clamp(10px, 2.5vh, 22px);
+  padding: 12px 28px;
+  min-height: 46px;
   border: 1px solid var(--gold);
   border-radius: 30px;
   color: var(--cream);
@@ -259,6 +261,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 500;
   cursor: pointer;
   transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .open-invite:hover, .open-invite:active {
@@ -501,16 +504,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: #520812;
   box-shadow: 0 8px 24px rgba(48, 4, 10, 0.6);
   cursor: zoom-in;
-  transition: transform 0.48s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.48s ease;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.42s ease, filter 0.42s ease;
   will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
 }
 
 .gallery-active img, .gallery-side img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
 .gallery-side {
@@ -526,58 +530,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: #520812;
   opacity: .75;
   cursor: pointer;
-  transition: transform 0.48s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.48s ease;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.42s ease;
   will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
 }
 
 .gallery-side.left {
   left: 0;
-  transform: translate3d(14%, 0, 0) scale(.88);
+  transform: translate3d(12%, 0, 0) scale(.88);
 }
 
 .gallery-side.right {
   right: 0;
-  transform: translate3d(-14%, 0, 0) scale(.88);
+  transform: translate3d(-12%, 0, 0) scale(.88);
 }
 
 .gallery-side:hover {
   opacity: .95;
 }
 
-/* Gentle, smooth and lag-free sliding transitions */
+/* Gentle, smooth and elegant sliding transitions */
 .gallery-stage.animating-next .gallery-active {
-  transform: translate3d(-34%, 0, 0) scale(.88);
-  opacity: 0.7;
+  transform: translate3d(-18%, 0, 0) scale(.92);
+  opacity: 0.15;
+  filter: blur(1px);
   z-index: 2;
 }
 
 .gallery-stage.animating-next .gallery-side.right {
-  transform: translate3d(-46%, 0, 0) scale(1.12);
+  transform: translate3d(-38%, 0, 0) scale(1.08);
   opacity: 1;
   z-index: 4;
 }
 
 .gallery-stage.animating-next .gallery-side.left {
-  transform: translate3d(-30%, 0, 0) scale(.75);
-  opacity: 0;
+  transform: translate3d(-16%, 0, 0) scale(.78);
+  opacity: 0.2;
 }
 
 .gallery-stage.animating-prev .gallery-active {
-  transform: translate3d(34%, 0, 0) scale(.88);
-  opacity: 0.7;
+  transform: translate3d(18%, 0, 0) scale(.92);
+  opacity: 0.15;
+  filter: blur(1px);
   z-index: 2;
 }
 
 .gallery-stage.animating-prev .gallery-side.left {
-  transform: translate3d(46%, 0, 0) scale(1.12);
+  transform: translate3d(38%, 0, 0) scale(1.08);
   opacity: 1;
   z-index: 4;
 }
 
 .gallery-stage.animating-prev .gallery-side.right {
-  transform: translate3d(30%, 0, 0) scale(.75);
-  opacity: 0;
+  transform: translate3d(16%, 0, 0) scale(.78);
+  opacity: 0.2;
 }
 
 .gallery-carousel #gallery-count {
@@ -1285,11 +1291,75 @@ dialog img {
   }
 }
 
+/* Guest Personalization Styling */
+.guest-tag {
+  display: inline-block;
+  margin: 10px auto 4px;
+  padding: 6px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: rgba(217, 183, 109, 0.15);
+  color: #fff0d0;
+  font-size: 13px;
+  letter-spacing: .08em;
+  font-weight: 500;
+  animation: fadeInDown 0.6s ease;
+}
+
+.guest-personal-card {
+  display: inline-block;
+  margin: 12px auto 6px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #fff7eb, #f4e3c5);
+  border: 1px solid #d9b76d;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(118, 13, 25, 0.12);
+  color: #760d19;
+  font: 700 20px/1.3 var(--serif);
+  letter-spacing: .04em;
+  animation: fadeInDown 0.6s ease;
+}
+
+.guest-personal-card span {
+  display: block;
+  font-size: 11px;
+  font-family: var(--sans);
+  color: #8c5b5f;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 2px;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Falling petals canvas */
+#petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+  #petals-canvas {
+    display: none !important;
   }
 }
