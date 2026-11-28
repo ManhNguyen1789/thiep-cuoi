@@ -27,7 +27,7 @@
       }
 
       if (welcomeHonor) {
-        welcomeHonor.innerHTML = `Sự hiện diện của <strong>${escapeHtml(cleanGuest)}</strong> là niềm vinh hạnh lớn của gia đình chúng tôi.`;
+        welcomeHonor.innerHTML = `Sự hiện diện của <strong>${escapeHtml(cleanGuest)}</strong> là niềm vinh hạnh lớn của gia đình.`;
       }
 
       if (rsvpNameInput && !rsvpNameInput.value) {
@@ -45,6 +45,9 @@
       }
       if (welcomeDesc) {
         welcomeDesc.innerHTML = 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của vợ chồng chúng tôi.';
+      }
+      if (welcomeHonor) {
+        welcomeHonor.innerHTML = 'Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình.';
       }
     }
   } catch (err) {
@@ -302,17 +305,21 @@ if (calendarLink) {
   calendarLink.href = `https://calendar.google.com/calendar/render?${eventQuery}`;
 }
 
-// Open invitation & gentle auto-scroll
+// Open invitation & fast, smooth, reliable auto-scroll
 const scrollControls = document.querySelector('#scroll-controls');
 const scrollToggle = document.querySelector('#scroll-toggle');
 let scrollFrame = 0;
 let previousFrame = 0;
 let autoScrolling = false;
+let scrollAccumulator = 0;
+let ignoreUserScrollUntil = 0;
+const SCROLL_SPEED = 420; // 420px/giây: cuộn lướt nhanh, dứt khoát, mượt mà và không giật lag
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function stopScroll(hide = true) {
   autoScrolling = false;
   cancelAnimationFrame(scrollFrame);
+  scrollAccumulator = 0;
   if (scrollToggle) scrollToggle.textContent = 'Tiếp tục';
   if (hide && scrollControls) scrollControls.hidden = true;
 }
@@ -320,12 +327,19 @@ function stopScroll(hide = true) {
 function animateScroll(time) {
   if (!autoScrolling) return;
   if (previousFrame) {
-    // Tốc độ trượt xuống nhanh hơn rõ rệt theo yêu cầu, vẫn mượt mà êm ái
-    window.scrollBy(0, Math.min(60, time - previousFrame) * 0.16);
+    const dt = Math.min(80, time - previousFrame);
+    scrollAccumulator += (dt / 1000) * SCROLL_SPEED;
+    const step = Math.floor(scrollAccumulator);
+    if (step > 0) {
+      window.scrollBy(0, step);
+      scrollAccumulator -= step;
+    }
   }
   previousFrame = time;
-  // Automatically stop and hide pill before footer so footer buttons are never occluded
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 60) {
+
+  // Tự động dừng khi gần tới cuối trang
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight - 30;
+  if (window.scrollY >= maxScroll) {
     stopScroll(true);
     return;
   }
@@ -337,24 +351,32 @@ function startScroll() {
   scrollControls.hidden = false;
   autoScrolling = true;
   previousFrame = 0;
+  scrollAccumulator = 0;
   if (scrollToggle) scrollToggle.textContent = 'Tạm dừng';
   scrollFrame = requestAnimationFrame(animateScroll);
 }
 
 const openInviteBtn = document.querySelector('#open-invite');
 if (openInviteBtn) {
-  openInviteBtn.addEventListener('click', () => {
-    // Tự động mở nhạc khi bấm Mở thiệp
+  openInviteBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    // 1. Tự động mở nhạc khi bấm Mở thiệp
     playMusic();
-    document.querySelector('#invitation').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    if (!reducedMotion) window.setTimeout(startScroll, 600);
+    // 2. Chặn các thao tác touch/wheel trong 1.2s đầu để ngón tay vừa bấm nút không ngắt auto scroll
+    ignoreUserScrollUntil = Date.now() + 1200;
+    // 3. Khởi động cuộn tự động ngay tức thì
+    startScroll();
   });
 }
 
 if (scrollToggle) {
   scrollToggle.addEventListener('click', () => {
-    if (autoScrolling) stopScroll(false);
-    else startScroll();
+    if (autoScrolling) {
+      stopScroll(false);
+    } else {
+      ignoreUserScrollUntil = Date.now() + 600;
+      startScroll();
+    }
   });
 }
 
@@ -363,8 +385,16 @@ if (scrollStopBtn) {
   scrollStopBtn.addEventListener('click', () => stopScroll(true));
 }
 
-window.addEventListener('wheel', () => { if (autoScrolling) stopScroll(false); }, { passive: true });
-window.addEventListener('touchstart', () => { if (autoScrolling) stopScroll(false); }, { passive: true });
+// Chỉ dừng cuộn khi người dùng chủ động lăn chuột hoặc vuốt mạnh trên điện thoại
+window.addEventListener('wheel', () => {
+  if (Date.now() < ignoreUserScrollUntil) return;
+  if (autoScrolling) stopScroll(false);
+}, { passive: true });
+
+window.addEventListener('touchmove', () => {
+  if (Date.now() < ignoreUserScrollUntil) return;
+  if (autoScrolling) stopScroll(false);
+}, { passive: true });
 
 // Background music: "I Do" (911 x Đức Phúc) with seamless loop
 const bgAudio = document.querySelector('#bg-audio');

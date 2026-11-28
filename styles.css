@@ -233,11 +233,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   margin: clamp(4px, 0.8vh, 8px) 0 2px;
 }
 
+.cover-subtitle {
+  margin: clamp(2px, 0.5vh, 4px) 0 clamp(4px, 0.8vh, 8px);
+  font-size: clamp(10px, 2.3vw, 12px);
+  letter-spacing: .08em;
+  color: #faedce;
+  opacity: 0.95;
+}
+
 .cover h1 {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  margin: 2px 0;
+  margin: 0 0 clamp(4px, 1vh, 8px);
   color: #fff0cf;
   font: 700 clamp(24px, 6.5vw, 36px)/1.08 var(--serif);
 }
@@ -246,12 +254,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--gold);
   font-size: .52em;
   font-weight: 400;
-}
-
-.cover-subtitle {
-  margin: 1px 0 clamp(3px, 0.8vh, 6px);
-  font-size: clamp(10px, 2.4vw, 12px);
-  letter-spacing: .08em;
 }
 
 .cover-date {
