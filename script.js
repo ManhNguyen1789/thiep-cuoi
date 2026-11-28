@@ -1,70 +1,51 @@
-// Guest personalization via URL parameter ?guest=TenKhach
-(function applyGuestName() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const guest = params.get('guest');
-    if (!guest || !guest.trim()) return;
-    const name = guest.trim();
-    
-    // Update welcome section
-    const welcomeH2 = document.querySelector('.welcome h2');
-    if (welcomeH2) welcomeH2.textContent = `Kính mời ${name}`;
-    
-    const welcomeP = document.querySelector('.welcome > p:not(.eyebrow)');
-    if (welcomeP) welcomeP.textContent = `Gia đình chúng tôi trân trọng kính mời ${name} đến dự lễ thành hôn của hai con.`;
-    
-    // Update page title
-    document.title = `Thiệp cưới - Kính mời ${name}`;
-  } catch(e) {}
-})();
-
 // Guest personalization via URL parameters: ?guest=TenKhach hoặc ?k=TenKhach hoặc ?to=TenKhach
 (function initGuestPersonalization() {
   try {
     const params = new URLSearchParams(window.location.search);
     const guest = params.get('guest') || params.get('k') || params.get('to') || params.get('name') || '';
     const cleanGuest = guest.trim();
-    if (!cleanGuest) return;
 
-    // Update document title
-    document.title = `Thiệp cưới Nguyễn Mạnh & Dương Hoa - Kính gửi ${cleanGuest}`;
-
-    // Update Cover
-    const coverContainer = document.querySelector('#cover-guest-container');
-    if (coverContainer) {
-      coverContainer.innerHTML = `<div class="guest-tag">Kính gửi: <strong>${escapeHtml(cleanGuest)}</strong></div>`;
-    }
-
-    // Update Welcome section
+    const coverLabel = document.querySelector('#cover-label');
     const welcomeTitle = document.querySelector('#welcome-title');
-    if (welcomeTitle) {
-      welcomeTitle.textContent = `Trân trọng kính mời`;
-    }
-
-    const welcomeGuestContainer = document.querySelector('#welcome-guest-container');
-    if (welcomeGuestContainer) {
-      welcomeGuestContainer.innerHTML = `
-        <div class="guest-personal-card">
-          <span>Kính gửi</span>
-          ${escapeHtml(cleanGuest)}
-        </div>
-      `;
-    }
-
     const welcomeDesc = document.querySelector('#welcome-desc');
-    if (welcomeDesc) {
-      welcomeDesc.innerHTML = `Gia đình chúng tôi trân trọng kính mời <strong>${escapeHtml(cleanGuest)}</strong> đến dự lễ thành hôn của hai con.`;
-    }
-
     const welcomeHonor = document.querySelector('#welcome-honor');
-    if (welcomeHonor) {
-      welcomeHonor.innerHTML = `Sự hiện diện của <strong>${escapeHtml(cleanGuest)}</strong> là niềm vinh hạnh lớn của gia đình chúng tôi.`;
-    }
-
-    // Auto-fill RSVP guest name input
     const rsvpNameInput = document.querySelector('#guest-name');
-    if (rsvpNameInput && !rsvpNameInput.value) {
-      rsvpNameInput.value = cleanGuest;
+
+    if (cleanGuest) {
+      // 1 dòng duy nhất: chỉ để chữ kính mời và tên khách
+      if (coverLabel) {
+        coverLabel.textContent = `KÍNH MỜI ${cleanGuest.toUpperCase()}`;
+        coverLabel.classList.add('has-guest');
+      }
+
+      if (welcomeTitle) {
+        welcomeTitle.textContent = `Kính mời ${cleanGuest}`;
+      }
+
+      if (welcomeDesc) {
+        welcomeDesc.innerHTML = `Gia đình chúng tôi trân trọng kính mời <strong>${escapeHtml(cleanGuest)}</strong> đến dự lễ thành hôn của vợ chồng chúng tôi.`;
+      }
+
+      if (welcomeHonor) {
+        welcomeHonor.innerHTML = `Sự hiện diện của <strong>${escapeHtml(cleanGuest)}</strong> là niềm vinh hạnh lớn của gia đình chúng tôi.`;
+      }
+
+      if (rsvpNameInput && !rsvpNameInput.value) {
+        rsvpNameInput.value = cleanGuest;
+      }
+
+      document.title = `Thiệp cưới Nguyễn Mạnh & Dương Hoa - Kính mời ${cleanGuest}`;
+    } else {
+      if (coverLabel) {
+        coverLabel.textContent = 'TRÂN TRỌNG KÍNH MỜI';
+        coverLabel.classList.remove('has-guest');
+      }
+      if (welcomeTitle) {
+        welcomeTitle.textContent = 'Trân trọng kính mời';
+      }
+      if (welcomeDesc) {
+        welcomeDesc.innerHTML = 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của vợ chồng chúng tôi.';
+      }
     }
   } catch (err) {
     console.warn('Guest personalization init error:', err);
@@ -131,7 +112,7 @@ function stepPhoto(direction = 1) {
     window.setTimeout(() => {
       isSliding = false;
     }, 30);
-  }, 420);
+  }, 350);
 }
 
 function startAutoSlide() {
@@ -339,8 +320,8 @@ function stopScroll(hide = true) {
 function animateScroll(time) {
   if (!autoScrolling) return;
   if (previousFrame) {
-    // Tốc độ trượt nhanh hơn chút, vẫn mượt mà êm ái
-    window.scrollBy(0, Math.min(50, time - previousFrame) * 0.075);
+    // Tốc độ trượt xuống nhanh hơn rõ rệt theo yêu cầu, vẫn mượt mà êm ái
+    window.scrollBy(0, Math.min(60, time - previousFrame) * 0.16);
   }
   previousFrame = time;
   // Automatically stop and hide pill before footer so footer buttons are never occluded
@@ -363,11 +344,10 @@ function startScroll() {
 const openInviteBtn = document.querySelector('#open-invite');
 if (openInviteBtn) {
   openInviteBtn.addEventListener('click', () => {
-    if (bgAudio && bgAudio.paused) {
-      playMusic();
-    }
+    // Tự động mở nhạc khi bấm Mở thiệp
+    playMusic();
     document.querySelector('#invitation').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    if (!reducedMotion) window.setTimeout(startScroll, 700);
+    if (!reducedMotion) window.setTimeout(startScroll, 600);
   });
 }
 
@@ -391,23 +371,25 @@ const bgAudio = document.querySelector('#bg-audio');
 const musicButton = document.querySelector('#music-toggle');
 const musicNote = document.querySelector('.music-note');
 
-async function playMusic() {
+function playMusic() {
   if (!bgAudio) return;
-  try {
-    bgAudio.loop = true;
-    await bgAudio.play();
-    if (musicButton) {
-      musicButton.textContent = 'Tắt nhạc';
-      musicButton.setAttribute('aria-pressed', 'true');
-    }
-    if (musicNote) musicNote.classList.add('playing');
-  } catch (err) {
-    console.warn('Audio play waiting for user gesture:', err);
-    if (musicButton) {
-      musicButton.textContent = 'Bật nhạc';
-      musicButton.setAttribute('aria-pressed', 'false');
-    }
-    if (musicNote) musicNote.classList.remove('playing');
+  bgAudio.loop = true;
+  const promise = bgAudio.play();
+  if (promise !== undefined) {
+    promise.then(() => {
+      if (musicButton) {
+        musicButton.textContent = 'Tắt nhạc';
+        musicButton.setAttribute('aria-pressed', 'true');
+      }
+      if (musicNote) musicNote.classList.add('playing');
+    }).catch((err) => {
+      console.warn('Audio play waiting for user gesture:', err);
+      if (musicButton) {
+        musicButton.textContent = 'Bật nhạc';
+        musicButton.setAttribute('aria-pressed', 'false');
+      }
+      if (musicNote) musicNote.classList.remove('playing');
+    });
   }
 }
 
