@@ -23,7 +23,7 @@
       }
 
       if (welcomeDesc) {
-        welcomeDesc.innerHTML = `Gia đình chúng tôi trân trọng kính mời <strong>${escapeHtml(cleanGuest)}</strong> đến dự lễ thành hôn của vợ chồng chúng tôi.`;
+        welcomeDesc.innerHTML = `Gia đình chúng tôi trân trọng kính mời <strong>${escapeHtml(cleanGuest)}</strong> đến dự lễ thành hôn của vợ chồng`;
       }
 
       if (welcomeHonor) {
@@ -44,7 +44,7 @@
         welcomeTitle.textContent = 'Trân trọng kính mời';
       }
       if (welcomeDesc) {
-        welcomeDesc.innerHTML = 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của vợ chồng chúng tôi.';
+        welcomeDesc.innerHTML = 'Gia đình trân trọng kính mời quý khách đến dự lễ thành hôn của vợ chồng';
       }
       if (welcomeHonor) {
         welcomeHonor.innerHTML = 'Sự hiện diện của quý khách là niềm vinh hạnh lớn của gia đình.';
