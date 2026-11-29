@@ -313,7 +313,7 @@ let previousFrame = 0;
 let autoScrolling = false;
 let scrollAccumulator = 0;
 let ignoreUserScrollUntil = 0;
-const SCROLL_SPEED = 2200; // 2200px/giây: tăng gấp ~2.6 lần, lướt cực nhanh, dứt khoát và siêu mượt mà
+const SCROLL_SPEED = 50; // 2200px/giây: tăng gấp ~2.6 lần, lướt cực nhanh, dứt khoát và siêu mượt mà
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function stopScroll(hide = true) {
