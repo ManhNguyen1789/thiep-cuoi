@@ -313,7 +313,7 @@ let previousFrame = 0;
 let autoScrolling = false;
 let scrollAccumulator = 0;
 let ignoreUserScrollUntil = 0;
-const SCROLL_SPEED = 420; // 420px/giây: cuộn lướt nhanh, dứt khoát, mượt mà và không giật lag
+const SCROLL_SPEED = 840; // 840px/giây: tăng tốc độ cuộn gấp 2 lần, nhanh chóng, dứt khoát và mượt mà
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function stopScroll(hide = true) {
