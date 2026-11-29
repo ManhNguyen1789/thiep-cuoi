@@ -17,6 +17,11 @@ html {
   scroll-padding-top: 20px;
 }
 
+html.is-auto-scrolling,
+html.is-auto-scrolling body {
+  scroll-behavior: auto !important;
+}
+
 body {
   margin: 0;
   background: #35060b;

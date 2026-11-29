@@ -305,7 +305,7 @@ if (calendarLink) {
   calendarLink.href = `https://calendar.google.com/calendar/render?${eventQuery}`;
 }
 
-// Open invitation & fast, smooth, reliable auto-scroll
+// Open invitation & fast, ultra-smooth, reliable auto-scroll
 const scrollControls = document.querySelector('#scroll-controls');
 const scrollToggle = document.querySelector('#scroll-toggle');
 let scrollFrame = 0;
@@ -313,12 +313,13 @@ let previousFrame = 0;
 let autoScrolling = false;
 let scrollAccumulator = 0;
 let ignoreUserScrollUntil = 0;
-const SCROLL_SPEED = 840; // 840px/giây: tăng tốc độ cuộn gấp 2 lần, nhanh chóng, dứt khoát và mượt mà
+const SCROLL_SPEED = 2200; // 2200px/giây: tăng gấp ~2.6 lần, lướt cực nhanh, dứt khoát và siêu mượt mà
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function stopScroll(hide = true) {
   autoScrolling = false;
   cancelAnimationFrame(scrollFrame);
+  document.documentElement.classList.remove('is-auto-scrolling');
   scrollAccumulator = 0;
   if (scrollToggle) scrollToggle.textContent = 'Tiếp tục';
   if (hide && scrollControls) scrollControls.hidden = true;
@@ -327,18 +328,18 @@ function stopScroll(hide = true) {
 function animateScroll(time) {
   if (!autoScrolling) return;
   if (previousFrame) {
-    const dt = Math.min(80, time - previousFrame);
+    const dt = Math.min(60, time - previousFrame);
     scrollAccumulator += (dt / 1000) * SCROLL_SPEED;
     const step = Math.floor(scrollAccumulator);
     if (step > 0) {
-      window.scrollBy(0, step);
+      window.scrollBy({ top: step, left: 0, behavior: 'instant' });
       scrollAccumulator -= step;
     }
   }
   previousFrame = time;
 
   // Tự động dừng khi gần tới cuối trang
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight - 30;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight - 25;
   if (window.scrollY >= maxScroll) {
     stopScroll(true);
     return;
@@ -348,6 +349,8 @@ function animateScroll(time) {
 
 function startScroll() {
   if (reducedMotion || !scrollControls) return;
+  // Tắt CSS smooth scroll tạm thời để tránh xung đột gây giật lag
+  document.documentElement.classList.add('is-auto-scrolling');
   scrollControls.hidden = false;
   autoScrolling = true;
   previousFrame = 0;
